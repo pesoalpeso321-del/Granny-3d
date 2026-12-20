@@ -1,0 +1,25 @@
+{
+  "name": "granny3d",
+  "productName": "Granny 3D",
+  "version": "1.3.0",
+  "description": "Granny 3D",
+  "main": "main.js",
+  "author": "Mayar Aldoudi",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable --x64 --ia32"
+  },
+  "devDependencies": {
+    "electron": "22.3.27",
+    "electron-builder": "24.13.3"
+  },
+  "build": {
+    "appId": "com.mayar.granny3d",
+    "productName": "Granny 3D",
+    "files": ["main.js", "index.html", "build/icon.ico"],
+    "win": { "icon": "build/icon.ico", "target": [{ "target": "portable", "arch": ["x64", "ia32"] }] },
+    "portable": { "artifactName": "Granny3D-${arch}.exe" },
+    "directories": { "output": "dist" }
+  }
+}
