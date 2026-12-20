@@ -15,8 +15,10 @@ jobs:
           node-version: 20
       - run: npm install
       - run: npm run dist
+      - name: Split into 10MB parts
+        run: 7z a -v10m -mx=0 parts/Granny3D.7z dist/Granny3D.exe
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.3-${{ github.run_number }}
-          name: Granny 3D 1.3
-          files: dist/Granny3D.exe
+          tag_name: v1.3-parts-${{ github.run_number }}
+          name: Granny 3D 1.3 (parts)
+          files: parts/*
